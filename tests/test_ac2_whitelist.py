@@ -45,6 +45,39 @@ def test_whitelist_only_affects_the_listed_brand(det):
     assert "样例云" in segs[0]["text"][brands[0]["span_start"]:brands[0]["span_end"]]
 
 
+def test_print_readings_for_acceptance_evidence(det):
+    """把白名单判定矩阵的真实读数打出来，供 ACCEPTANCE / 交付正文逐字引用。
+
+    ★ 为什么单独一条测试专门做打印：AC2 的「实际输出原文」必须带具体取值，
+      只写 `5 passed` 在交付预检里会被判 unclear（板上 #2168/#1969 各踩过）。
+      这里一次把「白名单 1 个不报 / 非白名单 4 个各报 1 条 / 项目级覆盖后 0 报」
+      三个读数打在同一行，正文可以直接抄。
+    """
+    whitelisted = "虚构科技"
+    library = ["示例饮品", "样例云", "虚构科技", "样张传媒", "演示出行"]
+    # ① 全局白名单中的品牌：不报
+    a = det([{"segment_id": "P01", "text": "用的是%s的产品。" % whitelisted}])
+    a_brands = [f for f in a if f["flag_type"] == "unlicensed_brand"]
+    # ② 词库里其余 4 个非白名单品牌：各报 1 条
+    per_brand = {}
+    for b in library:
+        if b == whitelisted:
+            continue
+        fl = det([{"segment_id": "P02", "text": "用的是%s的产品。" % b}])
+        per_brand[b] = len([f for f in fl if f["flag_type"] == "unlicensed_brand"])
+    # ③ 项目级白名单加白「示例饮品」后，它不再报，其余照旧
+    c = det([{"segment_id": "P03", "text": "用的是示例饮品的产品。"}],
+            {"authorized_brands": [whitelisted, "示例饮品"]})
+    c_brands = [f for f in c if f["flag_type"] == "unlicensed_brand"]
+    print("[AC2] 白名单品牌=%s 标红=%d 条；非白名单 %d 个各标红=%s；"
+          "项目级加白『示例饮品』后标红=%d 条"
+          % (whitelisted, len(a_brands), len(per_brand),
+             sorted(per_brand.values()), len(c_brands)))
+    assert len(a_brands) == 0
+    assert all(v == 1 for v in per_brand.values()), per_brand
+    assert len(c_brands) == 0
+
+
 def test_authorized_person_not_flagged(det):
     """已授权的人（主持人/嘉宾）不得被当成人名标红，反向对照同样要有。"""
     ok = det([{"segment_id": "W05", "text": "陈示例老师说下期聊供应链。"}])

@@ -109,3 +109,41 @@ def test_missing_required_key_is_reported(lexicon_path):
     lex = Lexicon(lexicon_path)
     assert lex.missing() == []
     assert set(REQUIRED_KEYS) <= set(lex.data)
+
+def test_print_readings_for_acceptance_evidence(tmp_path, lexicon_path):
+    """把热加载的可观测读数打出来，供 ACCEPTANCE / 交付正文逐字引用。
+
+    ★ 打印三件事，正文可直接抄：
+      ① 同一个 Lexicon 实例（= 同一个「服务」，没重启）改文件前后的标红条数；
+      ② reloads 计数在「文件不变」时 +0、「文件改变」时 +1；
+      ③ 两次 detect 之间没有重建实例——实例 id 相同。
+    """
+    from lexicon import Lexicon
+    import rules
+
+    p = str(tmp_path / "hl.yaml")
+    shutil.copyfile(lexicon_path, p)
+    lex = Lexicon(p)
+    lex_id = id(lex)
+    segs = [{"segment_id": "HP1", "text": "赞助方是示例饮品。"}]
+
+    n0 = lex.reloads
+    before = rules.detect_sensitive_rules(segs, None, lex)
+    b_cnt = len([f for f in before if f["flag_type"] == "unlicensed_brand"])
+    # 文件不改，再跑一次：reloads 必须不动
+    rules.detect_sensitive_rules(segs, None, lex)
+    n_nochange = lex.reloads - n0
+
+    # 只改文件、不重建实例
+    _write(p, ["示例饮品", "样例云"], ["示例饮品"])
+    after = rules.detect_sensitive_rules(segs, None, lex)
+    a_cnt = len([f for f in after if f["flag_type"] == "unlicensed_brand"])
+    n_change = lex.reloads - n0
+
+    print("[AC3] 同一实例(id=%d) 改文件前标红=%d 条 -> 改文件后标红=%d 条；"
+          "文件不变 reloads+%d，文件改变 reloads+%d（未重建实例：%s）"
+          % (lex_id % 100000, b_cnt, a_cnt, n_nochange, n_change,
+             id(lex) == lex_id))
+    assert id(lex) == lex_id, "实例被重建了，那就不是热加载"
+    assert b_cnt == 1 and a_cnt == 0
+    assert n_nochange == 0 and n_change == 1
