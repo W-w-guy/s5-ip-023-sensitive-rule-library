@@ -140,10 +140,13 @@ def test_print_readings_for_acceptance_evidence(tmp_path, lexicon_path):
     a_cnt = len([f for f in after if f["flag_type"] == "unlicensed_brand"])
     n_change = lex.reloads - n0
 
-    print("[AC3] 同一实例(id=%d) 改文件前标红=%d 条 -> 改文件后标红=%d 条；"
-          "文件不变 reloads+%d，文件改变 reloads+%d（未重建实例：%s）"
-          % (lex_id % 100000, b_cnt, a_cnt, n_nochange, n_change,
-             id(lex) == lex_id))
+    # ★ 不打印 id(lex)：那是运行时的对象地址，每次重跑都不同。
+    #   把它写进交付正文会立刻失效，而且 CLAUDE 的 A10/A15 要求正文引用行与日志
+    #   逐字相同——地址漂移会让「本应逐字相同」变成必然不同。
+    #   要证明「没重建实例」，判「同一个引用」即可，不必给数字。
+    print("[AC3] 同一实例复用=%s 改文件前标红=%d 条 -> 改文件后标红=%d 条；"
+          "文件不变 reloads+%d，文件改变 reloads+%d"
+          % (id(lex) == lex_id, b_cnt, a_cnt, n_nochange, n_change))
     assert id(lex) == lex_id, "实例被重建了，那就不是热加载"
     assert b_cnt == 1 and a_cnt == 0
     assert n_nochange == 0 and n_change == 1
