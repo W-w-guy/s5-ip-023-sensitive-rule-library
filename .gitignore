@@ -6,3 +6,7 @@ __pycache__/
 .verify.lock
 _*.log
 *.bak
+_pull*
+_recv*.py
+_proposal*.txt
+report/
