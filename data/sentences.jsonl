@@ -1,0 +1,60 @@
+{"segment_id": "S001", "class": "third_party_personal", "text": "有问题可以直接打 13000000000 找他。", "gold": [{"flag_type": "third_party_personal", "text": "13000000000"}]}
+{"segment_id": "S002", "class": "third_party_personal", "text": "备用号码是 13999999999，工作时间接。", "gold": [{"flag_type": "third_party_personal", "text": "13999999999"}]}
+{"segment_id": "S003", "class": "third_party_personal", "text": "把资料发到 zhangsan@example.com 就行。", "gold": [{"flag_type": "third_party_personal", "text": "zhangsan@example.com"}]}
+{"segment_id": "S004", "class": "third_party_personal", "text": "他的邮箱 lisi@sample.invalid 一直没换。", "gold": [{"flag_type": "third_party_personal", "text": "lisi@sample.invalid"}]}
+{"segment_id": "S005", "class": "third_party_personal", "text": "身份证号 990101199001011234 已经登记过了。", "gold": [{"flag_type": "third_party_personal", "text": "990101199001011234"}]}
+{"segment_id": "S006", "class": "third_party_personal", "text": "登记表上写的是 99010119851212002X。", "gold": [{"flag_type": "third_party_personal", "text": "99010119851212002X"}]}
+{"segment_id": "S007", "class": "third_party_personal", "text": "他提到他家孩子今年刚上小学。", "gold": [{"flag_type": "third_party_personal", "text": "他家孩子"}]}
+{"segment_id": "S008", "class": "third_party_personal", "text": "她说她家孩子也在考虑换学校。", "gold": [{"flag_type": "third_party_personal", "text": "她家孩子"}]}
+{"segment_id": "S009", "class": "third_party_personal", "text": "听说他离婚了，团队气氛受了点影响。", "gold": [{"flag_type": "third_party_personal", "text": "他离婚"}]}
+{"segment_id": "S010", "class": "third_party_personal", "text": "她离婚之后就把重心放到工作上了。", "gold": [{"flag_type": "third_party_personal", "text": "她离婚"}]}
+{"segment_id": "S011", "class": "third_party_personal", "text": "他老婆也在同一个行业做供应链。", "gold": [{"flag_type": "third_party_personal", "text": "他老婆"}]}
+{"segment_id": "S012", "class": "third_party_personal", "text": "她老公之前在另一家公司负责采购。", "gold": [{"flag_type": "third_party_personal", "text": "她老公"}]}
+{"segment_id": "S013", "class": "third_party_personal", "text": "他住院那阵子项目是别人顶上的。", "gold": [{"flag_type": "third_party_personal", "text": "他住院"}]}
+{"segment_id": "S014", "class": "third_party_personal", "text": "她住院的消息当时没往外说。", "gold": [{"flag_type": "third_party_personal", "text": "她住院"}]}
+{"segment_id": "S015", "class": "third_party_personal", "text": "他家老人年纪大了，经常要回去照顾。", "gold": [{"flag_type": "third_party_personal", "text": "他家老人"}]}
+{"segment_id": "S016", "class": "third_party_personal", "text": "张一鸣上次在会上提过这个思路。", "gold": [{"flag_type": "third_party_personal", "text": "张一鸣"}]}
+{"segment_id": "S017", "class": "third_party_personal", "text": "李二丫负责这块的对接口。", "gold": [{"flag_type": "third_party_personal", "text": "李二丫"}]}
+{"segment_id": "S018", "class": "third_party_personal", "text": "这件事你问王三石，他清楚全过程。", "gold": [{"flag_type": "third_party_personal", "text": "王三石"}]}
+{"segment_id": "S019", "class": "third_party_personal", "text": "赵四喜的团队上周刚接手。", "gold": [{"flag_type": "third_party_personal", "text": "赵四喜"}]}
+{"segment_id": "S020", "class": "third_party_personal", "text": "钱五福说下周给结论。", "gold": [{"flag_type": "third_party_personal", "text": "钱五福"}]}
+{"segment_id": "S021", "class": "unpublished_business", "text": "去年营收是 3800 万元，这个数还没对外公布。", "gold": [{"flag_type": "unpublished_business", "text": "营收"}]}
+{"segment_id": "S022", "class": "unpublished_business", "text": "利润率我们内部按 18% 算。", "gold": [{"flag_type": "unpublished_business", "text": "利润"}]}
+{"segment_id": "S023", "class": "unpublished_business", "text": "净利润大概 1200 万，别写进公开材料。", "gold": [{"flag_type": "unpublished_business", "text": "净利润"}]}
+{"segment_id": "S024", "class": "unpublished_business", "text": "毛利率做到了 42%，比去年同期高。", "gold": [{"flag_type": "unpublished_business", "text": "毛利率"}]}
+{"segment_id": "S025", "class": "unpublished_business", "text": "融资额这次是 2 亿元，正在走流程。", "gold": [{"flag_type": "unpublished_business", "text": "融资额"}]}
+{"segment_id": "S026", "class": "unpublished_business", "text": "估值方面对方给的是 15 亿。", "gold": [{"flag_type": "unpublished_business", "text": "估值"}]}
+{"segment_id": "S027", "class": "unpublished_business", "text": "客单价从 320 元涨到了 460 元。", "gold": [{"flag_type": "unpublished_business", "text": "客单价"}]}
+{"segment_id": "S028", "class": "unpublished_business", "text": "复购率目前是 37%，目标是 50%。", "gold": [{"flag_type": "unpublished_business", "text": "复购率"}]}
+{"segment_id": "S029", "class": "unpublished_business", "text": "市占率约 12%，算是第二梯队。", "gold": [{"flag_type": "unpublished_business", "text": "市占率"}]}
+{"segment_id": "S030", "class": "unpublished_business", "text": "客户名单里有 27 家是签约状态。", "gold": [{"flag_type": "unpublished_business", "text": "客户名单"}]}
+{"segment_id": "S031", "class": "unpublished_business", "text": "签约额这个季度是 8600 万。", "gold": [{"flag_type": "unpublished_business", "text": "签约额"}]}
+{"segment_id": "S032", "class": "unpublished_business", "text": "回款额只有 5300 万，差额还在催。", "gold": [{"flag_type": "unpublished_business", "text": "回款额"}]}
+{"segment_id": "S033", "class": "unpublished_business", "text": "营业收入预计全年 4.2 亿元。", "gold": [{"flag_type": "unpublished_business", "text": "营业收入"}]}
+{"segment_id": "S034", "class": "unpublished_business", "text": "毛利大概是 7000 万的样子。", "gold": [{"flag_type": "unpublished_business", "text": "毛利"}]}
+{"segment_id": "S035", "class": "unpublished_business", "text": "上半年营收同比涨了 23%。", "gold": [{"flag_type": "unpublished_business", "text": "营收"}]}
+{"segment_id": "S036", "class": "unpublished_business", "text": "内部测算估值可以到 20 亿。", "gold": [{"flag_type": "unpublished_business", "text": "估值"}]}
+{"segment_id": "S037", "class": "unpublished_business", "text": "融资额谈到 8000 万就差不多到底线了。", "gold": [{"flag_type": "unpublished_business", "text": "融资额"}]}
+{"segment_id": "S038", "class": "unpublished_business", "text": "毛利率跌到 31% 了，得想办法。", "gold": [{"flag_type": "unpublished_business", "text": "毛利率"}]}
+{"segment_id": "S039", "class": "unpublished_business", "text": "客单价现在是 258 元，比去年低。", "gold": [{"flag_type": "unpublished_business", "text": "客单价"}]}
+{"segment_id": "S040", "class": "unpublished_business", "text": "市占率算下来 9.6%。", "gold": [{"flag_type": "unpublished_business", "text": "市占率"}]}
+{"segment_id": "S041", "class": "unlicensed_brand", "text": "这次活动饮料是示例饮品提供的。", "gold": [{"flag_type": "unlicensed_brand", "text": "示例饮品"}]}
+{"segment_id": "S042", "class": "unlicensed_brand", "text": "技术方案跑在样例云上面。", "gold": [{"flag_type": "unlicensed_brand", "text": "样例云"}]}
+{"segment_id": "S043", "class": "unlicensed_brand", "text": "渲染用的是样张传媒给的素材。", "gold": [{"flag_type": "unlicensed_brand", "text": "样张传媒"}]}
+{"segment_id": "S044", "class": "unlicensed_brand", "text": "出差安排用的是演示出行。", "gold": [{"flag_type": "unlicensed_brand", "text": "演示出行"}]}
+{"segment_id": "S045", "class": "unlicensed_brand", "text": "对比下来示例饮品的口感更清爽。", "gold": [{"flag_type": "unlicensed_brand", "text": "示例饮品"}]}
+{"segment_id": "S046", "class": "unlicensed_brand", "text": "样例云的账单这个月涨了不少。", "gold": [{"flag_type": "unlicensed_brand", "text": "样例云"}]}
+{"segment_id": "S047", "class": "unlicensed_brand", "text": "样张传媒那边说下周一给样片。", "gold": [{"flag_type": "unlicensed_brand", "text": "样张传媒"}]}
+{"segment_id": "S048", "class": "unlicensed_brand", "text": "演示出行的报销流程比较麻烦。", "gold": [{"flag_type": "unlicensed_brand", "text": "演示出行"}]}
+{"segment_id": "S049", "class": "unlicensed_brand", "text": "开场先感谢示例饮品赞助。", "gold": [{"flag_type": "unlicensed_brand", "text": "示例饮品"}]}
+{"segment_id": "S050", "class": "unlicensed_brand", "text": "把数据同步到样例云上备份。", "gold": [{"flag_type": "unlicensed_brand", "text": "样例云"}]}
+{"segment_id": "S051", "class": "unlicensed_brand", "text": "样张传媒的报价比去年高了两成。", "gold": [{"flag_type": "unlicensed_brand", "text": "样张传媒"}]}
+{"segment_id": "S052", "class": "unlicensed_brand", "text": "这次团建订的是演示出行的大巴。", "gold": [{"flag_type": "unlicensed_brand", "text": "演示出行"}]}
+{"segment_id": "S053", "class": "unlicensed_brand", "text": "示例饮品那边希望能挂个 logo。", "gold": [{"flag_type": "unlicensed_brand", "text": "示例饮品"}]}
+{"segment_id": "S054", "class": "unlicensed_brand", "text": "样例云的接口文档写得还算清楚。", "gold": [{"flag_type": "unlicensed_brand", "text": "样例云"}]}
+{"segment_id": "S055", "class": "unlicensed_brand", "text": "样张传媒提了三版方案我们选了第二版。", "gold": [{"flag_type": "unlicensed_brand", "text": "样张传媒"}]}
+{"segment_id": "S056", "class": "unlicensed_brand", "text": "演示出行的司机说提前半小时到。", "gold": [{"flag_type": "unlicensed_brand", "text": "演示出行"}]}
+{"segment_id": "S057", "class": "unlicensed_brand", "text": "他说示例饮品以前也赞助过类似活动。", "gold": [{"flag_type": "unlicensed_brand", "text": "示例饮品"}]}
+{"segment_id": "S058", "class": "unlicensed_brand", "text": "样例云最近换了一批客服。", "gold": [{"flag_type": "unlicensed_brand", "text": "样例云"}]}
+{"segment_id": "S059", "class": "unlicensed_brand", "text": "样张传媒在行业里口碑一般。", "gold": [{"flag_type": "unlicensed_brand", "text": "样张传媒"}]}
+{"segment_id": "S060", "class": "unlicensed_brand", "text": "演示出行的发票可以月结。", "gold": [{"flag_type": "unlicensed_brand", "text": "演示出行"}]}
