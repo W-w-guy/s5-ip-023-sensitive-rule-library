@@ -22,12 +22,16 @@ Python 与 pytest 大版本都不同，是刻意选不同环境，用来暴露�
 | 召回率（AC1） | 60/60 = 1.0000，逐类各 20/20 | 同左 |
 | 关掉业务规则后召回 | 0.6667 (40/60) | 同左 |
 | 变异测试 | CAUGHT 16 / MISSED 0 / INVALID 0 / WEAK 0 | 同左 |
-| 注入测试（交付物被改坏） | 抓到 12/12 · 未抓 0 · 失效 0 | 同左 |
+| 注入测试（交付物被改坏） | 抓到 12/12 · 未抓 0 · 失效 0 | 同左（`docs/inject_ubuntu.log`） |
 | 打包闸门自测 | GATE SELFTEST PASS 7 / FAIL 0 | 同左 |
 | PII 检测器自测 | SELFTEST 8/8 命中 · 误报 0 | 同左 |
 | `sha256sum -c SHA256SUMS` | 27 条全 OK | 27 条全 OK，0 条 FAILED |
 
-完整日志：`docs/verify_win.log`、`docs/verify_ubuntu.log`。
+完整日志：`docs/verify_win.log`、`docs/verify_ubuntu.log`、`docs/mutate_win.log`、`docs/inject_win.log`、`docs/inject_ubuntu.log`。
+
+Ubuntu 侧是从 GitHub 全新 `git clone` 后独立跑的（不是拷目录）：先 `sha256sum -c` 27 条全 OK，
+再跑 `verify.py` 与 `tools/inject.py`，跑完重跑 `tools/gen_recall_report.py` 后校验和仍 27 条全 OK。
+召回率报告在两侧的 sha256 同为 `02473236b8167603…`，即生成幂等且跨平台一致。
 
 ★ `docs/` 下的日志**打进 zip 但不进 SHA256SUMS**。理由：日志会随每次补记而变，
 纳入校验和会让「改日志 → SUMS 变 → zip 变」形成循环；而买家真正要验的是代码与

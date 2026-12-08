@@ -6,7 +6,10 @@
   "docs/shots/",
   "docs/_frames/",
   "docs/verify_win.log",
-  "docs/verify_ubuntu.log"
+  "docs/verify_ubuntu.log",
+  "docs/mutate_win.log",
+  "docs/inject_win.log",
+  "docs/inject_ubuntu.log"
  ],
- "note": "docs/ 下两份 verify 日志是运行记录：进 zip 供买家阅读，但不进 SHA256SUMS——它们每跑一次就重写，纳进校验和会让买家跑一遍测试就 mismatch。docs/RECALL_REPORT.md 例外：它由 tools/gen_recall_report.py 确定性生成，必须可校验，所以不在排除清单里。"
+ "note": "docs/ 下 5 份运行日志是运行记录：进 zip 供买家阅读，但不进 SHA256SUMS——它们每跑一次就重写，纳进校验和会让买家跑一遍测试就 mismatch。打包侧对应 packlib.SUMS_SKIP_NAME_SUFFIX=('.log',)，声明与实现同一口径。docs/RECALL_REPORT.md 例外：由 tools/gen_recall_report.py 确定性生成，必须可校验，故不在排除清单里。"
 }
