@@ -15,33 +15,34 @@ Python 与 pytest 大版本都不同，是刻意选不同环境，用来暴露�
 
 | 项 | Windows | Ubuntu |
 |---|---|---|
-| `verify.py` SUMMARY | **12/12 PASS (SKIP 0)** | **12/12 PASS (SKIP 0)** |
-| 分项测试 | AC1 6 / AC2 5 / AC3 5 / 契约 12 | 同左 |
-| 全量单元测试 | 28 passed | 28 passed |
-| 分项之和 == 全量 | 28 == 28 | 28 == 28 |
+| `verify.py` SUMMARY | **17/17 PASS (SKIP 0)** | **17/17 PASS (SKIP 0)** |
+| 分项测试 | AC1 6 / AC2 6 / AC3 6 / 契约 13 | 同左 |
+| 全量单元测试 | 31 passed | 31 passed |
+| 分项之和 == 全量 | 31 == 31 | 31 == 31 |
 | 召回率（AC1） | 60/60 = 1.0000，逐类各 20/20 | 同左 |
 | 关掉业务规则后召回 | 0.6667 (40/60) | 同左 |
-| 变异测试 | CAUGHT 15/15 · MISSED 0 · INVALID 0 · WEAK 0 | 同左 |
+| 变异测试 | CAUGHT 16 / MISSED 0 / INVALID 0 / WEAK 0 | 同左 |
+| 注入测试（交付物被改坏） | 抓到 12/12 · 未抓 0 · 失效 0 | 同左 |
 | 打包闸门自测 | GATE SELFTEST PASS 7 / FAIL 0 | 同左 |
 | PII 检测器自测 | SELFTEST 8/8 命中 · 误报 0 | 同左 |
-| `sha256sum -c SHA256SUMS` | 24 条全 OK | 24 条全 OK，0 条 FAILED |
+| `sha256sum -c SHA256SUMS` | 27 条全 OK | 27 条全 OK，0 条 FAILED |
 
 完整日志：`docs/verify_win.log`、`docs/verify_ubuntu.log`。
 
 ★ `docs/` 下的日志**打进 zip 但不进 SHA256SUMS**。理由：日志会随每次补记而变，
 纳入校验和会让「改日志 → SUMS 变 → zip 变」形成循环；而买家真正要验的是代码与
-数据有没有被改，日志本身不需要防篡改。所以 `sha256sum -c` 报 24 条 OK 是完整的，
-不是漏了 2 条。
+数据有没有被改，日志本身不需要防篡改。所以 `sha256sum -c` 报 27 条 OK 是完整的，
+不是漏了 4 条。
 
-## 三、包内文件逐字节一致（24 个文件）
+## 三、包内文件逐字节一致（27 个文件）
 
 在 Ubuntu 上对解压后的每个文件算 sha256，与本机同名文件逐个比对：
 
 ```
-比对文件数 24   差异 0
+比对文件数 27   差异 0
 ```
 
-覆盖 `pkg/` 4 个、`tests/` 5 个、`tools/` 7 个、`data/` 2 个，
+覆盖 `pkg/` 4 个、`tests/` 5 个、`tools/` 9 个、`data/` 2 个、`docs/RECALL_REPORT.md`，
 以及 `verify.py`、`pytest.ini`、`README.md`、`ACCEPTANCE.md`、`CROSS_PLATFORM.md`、`DATA_PROVENANCE.md`。
 
 **这是怎么做到的**：所有文本文件写盘时显式 `newline="\n"`。Python 在 Windows
@@ -85,4 +86,4 @@ python3 -u verify.py
 `verify.py` 里所有子进程调用都带 `encoding="utf-8", errors="replace"`。
 Windows 默认按 GBK 解码子进程输出，中文会乱码，不能依赖默认编码。
 所有 `subprocess` 都带 `creationflags=CREATE_NO_WINDOW`（仅 Windows），
-否则变异测试要跑 15 轮 pytest，会满屏弹命令行黑窗。
+否则变异测试要跑 16 轮 pytest，会满屏弹命令行黑窗。

@@ -25,7 +25,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import packlib as P
 
-SKIP_FILES = {"SHA256SUMS", "tools/pii_scan.py", "tools/selftest_pii.py"}
+# 跳过名单必须包含「检出能力自测脚本」与「故障注入器」：它们的样例本身就是
+# 故意构造的违规数据（inject.py 的 I10 用一个真实号段形态的号来验证 PII 扫描
+# 确实能命中），不跳过就永远报命中，而且命中的是检查器不是交付数据。
+# 板上铁律：SKIP 要显式打印跳过了谁，「0 命中」才是可复核的而不是靠隐藏。
+SKIP_FILES = {"SHA256SUMS", "tools/pii_scan.py", "tools/selftest_pii.py",
+              "tools/inject.py"}
 SKIP_DIRS = P.SKIP_DIRS
 
 # 保留域：RFC 2606 / RFC 6761 规定的不可解析域名。判定用「后缀」而不是枚举，
@@ -105,7 +110,13 @@ def main():
         for f in sorted(filenames):
             rel = os.path.relpath(os.path.join(dirpath, f), HERE).replace(os.sep, "/")
             if rel in SKIP_FILES:
-                print("SKIP %s (扫描器自身/校验和清单)" % rel)
+                _why = {
+                    "SHA256SUMS": "校验和清单（纯十六进制哈希，随机命中属假阳性）",
+                    "tools/pii_scan.py": "扫描器自身（含正则字面量）",
+                    "tools/selftest_pii.py": "检出能力自测（样例必须命中，命中的是检查器不是数据）",
+                    "tools/inject.py": "故障注入器（I10 样例为故意构造的违规号）",
+                }.get(rel, "显式跳过")
+                print("SKIP %s (%s)" % (rel, _why))
                 continue
             if os.path.splitext(f)[1].lower() not in TEXT_EXT:
                 continue

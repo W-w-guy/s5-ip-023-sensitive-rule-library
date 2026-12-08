@@ -1,14 +1,14 @@
 === Ubuntu Ubuntu 24.04.5 LTS | Python 3.12.3 | PyYAML 6.0.1 ===
-commit: 903c97d remove local scratch files from repo (_proposal/_recv/_pulled/report): keep public tree to deliverables only
-tracked_files: 33
+commit: d4a1dd6 AC3 reading made deterministic (drop runtime object id); refresh win log; repack
+tracked: 33 files
 
---- sha256sum -c (clone 后) ---
+--- sha256sum -c ---
 OK=26 FAILED=0
 
---- 重跑 gen_recall_report.py 幂等 ---
+--- gen_recall_report 幂等 ---
 report_sha=02473236b8167603
 
---- verify full（完整输出，不过滤）---
+--- verify full ---
 ==========================================================================
 分项：逐条 AC 跑对应测试文件
 ==========================================================================
@@ -25,7 +25,7 @@ report_sha=02473236b8167603
       [AC2] 白名单品牌=虚构科技 标红=0 条；非白名单 4 个各标红=[1, 1, 1, 1]；项目级加白『示例饮品』后标红=0 条
 [PASS] AC3 单元测试  6 passed (tests/test_ac3_hotreload.py)
       AC 原文：修改 YAML 词表后不重启服务即生效
-      [AC3] 同一实例(id=24144) 改文件前标红=1 条 -> 改文件后标红=0 条；文件不变 reloads+0，文件改变 reloads+1（未重建实例：True）
+      [AC3] 同一实例复用=True 改文件前标红=1 条 -> 改文件后标红=0 条；文件不变 reloads+0，文件改变 reloads+1
 ==========================================================================
 全量：pytest tests/
 ==========================================================================
@@ -95,5 +95,5 @@ MUTATION PASS  CAUGHT 16 / MISSED 0 / INVALID 0 / WEAK 0
 ==========================================================================
 SUMMARY 15/15 PASS | SKIP 0（未真跑，不计入通过）
 
---- 重跑 make_zip 后校验和 ---
+--- make_zip 后校验和 ---
 OK=26 FAILED=0

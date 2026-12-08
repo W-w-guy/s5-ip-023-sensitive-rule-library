@@ -77,13 +77,14 @@ python tools/gen_sentences.py --check
 | `data/sentences.jsonl` | 10766 | `cefd9083d563f569ccf0009051a24489561b65c46fd093c61eba4f4c4ae710c3` |
 | `tools/gen_sentences.py` | 6903 | `d3cff51568292366a9b94ffad2a2d0a06d6789605a6ac3c8f5d72805d0fe5f4d` |
 | `pkg/engine.py` | 7319 | `b70f408e15e38cadb31f7410db1980e46a35a75b64be7a76ac748f830077c1f8` |
-| `pkg/rules.py` | 5054 | `f454be56fba91a881b48eac032e97848cbc2e407db32c2fc7d3de645965bc90b` |
+| `pkg/rules.py` | 5517 | `426bddd473fdd5baee345896c2a8f3e2bb135877c6f0e2ba4f8d20d7d21f9e1a` |
 | `pkg/lexicon.py` | 3532 | `5425bf6a1cbb845efd032deba7fd2d0acdaf8ee0ea42e3d31eb98384d3959f97` |
 
-> 注：`SHA256SUMS` 覆盖 24 个文件（包内共 27 条，差 1 是 `SHA256SUMS` 自身、
-> 差 2 是 `docs/` 下的运行日志）。日志不进校验和的原因：它会随补记而变，
-> 纳入后会让「改日志 → SUMS 变 → zip 变」形成循环；买家要验的是代码与数据，
-> 日志本身不需要防篡改。上面这张表是其中的子集，值必须与 `SHA256SUMS` 一致。
+> 注：`SHA256SUMS` 覆盖 27 个文件（zip 内共 32 条，差 1 是 `SHA256SUMS` 自身、
+> 差 4 是 `docs/` 下的运行日志：verify_win / verify_ubuntu / mutate_win / inject_win）。
+> 日志不进校验和的原因：它会随补记而变，纳入后会让「改日志 → SUMS 变 → zip 变」
+> 形成循环；买家要验的是代码与数据，日志本身不需要防篡改。
+> 上面这张表是其中的子集，值必须与 `SHA256SUMS` 一致。
 
 ## 五、这些数据**不是**什么
 

@@ -1,0 +1,33 @@
+# tools/inject.py @ win  (rc=0)
+==========================================================================
+关于本输出的读法：下面每一行 [CAUGHT] 都是【故意把交付物改坏后，
+校验链正确地变红了】——这是它应该有的样子，不是交付件坏了。
+要看的只有 MISSED（判据没咬住）与 INVALID（锚点失效）。
+==========================================================================
+[ OK ] 原件必须全绿 rc=0 SUMMARY 14/14 PASS | SKIP 2（未真跑，不计入通过）
+[CAUGHT] I01 词表里删掉一个品牌（60 条里对应那句应当漏检，召回率必须下降） -> 测试正确地变红了 SUMMARY 8/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] AC1 单元测试  4 passed (tests/test_ac1_recall.py)  rc=1 输出尾部：rd_party_personal', ...}, ...])
+[CAUGHT] I02 词表把已授权品牌改成空（白名单失效，白名单品牌必须被标红） -> 测试正确地变红了 SUMMARY 12/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] AC2 单元测试  4 passed (tests/test_ac2_whitelist.py)  rc=1 输出尾部：e': 'unlicensed_brand', ...}])
+[CAUGHT] I03 词表删掉全部私事提示词（该类 20 条里 10 条应当漏检） -> 测试正确地变红了 SUMMARY 10/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] AC1 单元测试  5 passed (tests/test_ac1_recall.py)  rc=1 输出尾部：, ...}, {'segment_id': 'S006', 'span_start': 8
+[CAUGHT] I04 标注句里把某条的 gold 类型改错（召回按类型严格判定，必须算漏检） -> 测试正确地变红了 SUMMARY 12/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] sentences.jsonl 与生成器字面量一致  MISMATCH: data/sentences.jsonl 与生成器字面量不一致
+[CAUGHT] I05 标注句删掉一条（总数变 59，规模断言必须红） -> 测试正确地变红了 SUMMARY 10/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] AC1 单元测试  4 passed (tests/test_ac1_recall.py)  rc=1 输出尾部：ECT_TOTAL
+[CAUGHT] I06 召回率报告把总体召回改成 0.9500（与现场重算不符，必须红） -> 测试正确地变红了 SUMMARY 13/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] 召回率报告盘上数字 == 现场重算（规模 60 条）  盘上 total=60 hit=60 recall=0.9500 / 重算 total=60 hit=60 recall=1.0000 / 一致=Fa
+[CAUGHT] I07 召回率报告删掉逐类分解表（只留总体数字，必须有断言拦住） -> 测试正确地变红了 SUMMARY 12/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] 召回率报告盘上数字 == 现场重算（规模 60 条）  盘上 total=60 hit=60 recall=1.0000 / 重算 total=60 hit=60 recall=1.0000 / 一致=Tr
+[CAUGHT] I08 召回率报告把 gold 总数改成 80（规模不再等于 60） -> 测试正确地变红了 SUMMARY 13/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] 召回率报告盘上数字 == 现场重算（规模 60 条）  盘上 total=80 hit=60 recall=1.0000 / 重算 total=60 hit=60 recall=1.0000 / 一致=Fa
+[CAUGHT] I09 删掉 README 的「怎么维护词表」一节（工单点名的交付物内容缺失） -> 测试正确地变红了 SUMMARY 13/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] README 含「维护词表」一节且节内有内容（工单点名的交付物）  找不到「维护词表」小节标题
+[CAUGHT] I10 把手机号的保留测试段位换成真实号段形态（PII 扫描必须红） -> 测试正确地变红了 SUMMARY 12/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] sentences.jsonl 与生成器字面量一致  MISMATCH: data/sentences.jsonl 与生成器字面量不一致
+[CAUGHT] I11 把 data/lexicon.yaml 的换行改成 CRLF（跨平台校验和必须红） -> 测试正确地变红了 SUMMARY 13/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] 被校验和覆盖的文本文件全部纯 LF  含 CR 的文件：['data/lexicon.yaml']
+[CAUGHT] I12 删掉 docs/RECALL_REPORT.md（工单点名的交付物缺失） -> 测试正确地变红了 SUMMARY 11/14 PASS | SKIP 2（未真跑，不计入通过）
+         变红的那条：[FAIL] 工单交付物逐项存在且非空（6 项）  缺失或过小：[('docs/RECALL_REPORT.md', '召回率报告')]
+交付树只读校验：OK 未改动
+INJECT PASS（抓到 12/12，未抓 0，注入失效 0）

@@ -136,26 +136,97 @@ def main():
         "；".join("%s=%dB" % (p2, os.path.getsize(os.path.join(HERE, p2)))
                  for p2, _ in DELIVERABLES[:3]) + " …")
 
+    # README 是工单点名的交付物之一，且点明「如何维护词表」。
+    # 只断言文件存在不够：把那一节删掉，文件照样在、照样 > 200 字节。
+    # 所以逐节断言标题存在，并检查该节下面确实有内容（不是空标题）。
+    rd = os.path.join(HERE, "README.md")
+    rdt = open(rd, encoding="utf-8").read() if os.path.isfile(rd) else ""
+    sec_ok = False
+    sec_detail = "README 缺失"
+    if rdt:
+        m = re.search(r"^## .*维护词表.*$", rdt, re.M)
+        if not m:
+            sec_detail = "找不到「维护词表」小节标题"
+        else:
+            rest = rdt[m.end():]
+            nxt = re.search(r"^## ", rest, re.M)
+            body = rest[:nxt.start()] if nxt else rest
+            nline = len([x for x in body.splitlines() if x.strip()])
+            sec_ok = nline >= 3
+            sec_detail = "该节标题存在，正文 %d 行" % nline
+    rec(sec_ok, "README 含「维护词表」一节且节内有内容（工单点名的交付物）",
+        sec_detail)
+
     # 召回率报告里的数字必须能被现场重算出来 —— 否则报告就是手写的假证据。
-    r = run([sys.executable, os.path.join(HERE, "tools", "gen_recall_report.py")])
+    #
+    # ★ 2026-12-07 改（#2335 的 I06/I07/I08 三处注入全 MISSED 才发现的）：
+    #   原写法是「先跑 gen_recall_report.py 再读文件」，而那个脚本会**重写**
+    #   docs/RECALL_REPORT.md —— 等于注入被自己的生成步骤撤销，报告永远是对的，
+    #   于是「报告数字被改坏」这类缺陷永远抓不到（看着像判据弱，实际是注入没生效）。
+    #   正确做法：① 先读**盘上现有**的报告并解析数字；② 再跑一次生成器做幂等校验；
+    #   ③ 比较「盘上的数字」是否等于「现场算出来的数字」。
     rep = os.path.join(HERE, "docs", "RECALL_REPORT.md")
     txt = open(rep, encoding="utf-8").read() if os.path.isfile(rep) else ""
-    m_total = re.search(r"\| gold 标注总数 \| (\d+) \|", txt)
-    m_hit = re.search(r"\| 命中数 \| (\d+) \|", txt)
-    m_rate = re.search(r"\| 召回率 \| \*\*(\d+\.\d+)\*\* \|", txt)
-    ok_rep = (r.returncode == 0 and m_total and m_hit and m_rate
-              and int(m_total.group(1)) == 60)
-    rec(bool(ok_rep), "召回率报告可现场重算且规模为 60 条",
-        "total=%s hit=%s recall=%s（重算 rc=%d）"
-        % (m_total.group(1) if m_total else "?",
-           m_hit.group(1) if m_hit else "?",
-           m_rate.group(1) if m_rate else "?", r.returncode))
+
+    def _num(pat, t):
+        m = re.search(pat, t)
+        return m.group(1) if m else None
+
+    on_disk = {
+        "total": _num(r"\| gold 标注总数 \| (\d+) \|", txt),
+        "hit": _num(r"\| 命中数 \| (\d+) \|", txt),
+        "rate": _num(r"\| 召回率 \| \*\*(\d+\.\d+)\*\* \|", txt),
+        "classes": ("ok" if "逐类召回" in txt else None),
+    }
+    r = run([sys.executable, os.path.join(HERE, "tools", "gen_recall_report.py")])
+    after = open(rep, encoding="utf-8").read() if os.path.isfile(rep) else ""
+    recomputed = {
+        "total": _num(r"\| gold 标注总数 \| (\d+) \|", after),
+        "hit": _num(r"\| 命中数 \| (\d+) \|", after),
+        "rate": _num(r"\| 召回率 \| \*\*(\d+\.\d+)\*\* \|", after),
+    }
+    same = all(on_disk[k] == recomputed[k] for k in ("total", "hit", "rate"))
+    ok_rep = (r.returncode == 0 and same and on_disk["total"] == "60"
+              and on_disk["classes"] is not None)
+    rec(bool(ok_rep), "召回率报告盘上数字 == 现场重算（规模 60 条）",
+        "盘上 total=%s hit=%s recall=%s / 重算 total=%s hit=%s recall=%s / 一致=%s"
+        % (on_disk["total"], on_disk["hit"], on_disk["rate"],
+           recomputed["total"], recomputed["hit"], recomputed["rate"], same))
     # 报告必须含逐类分解与消融反证，只给一个总体数字没有说服力
     need = ["逐类召回", "消融反证", "third_party_personal", "unpublished_business",
             "unlicensed_brand"]
     hitneed = [k for k in need if k in txt]
     rec(len(hitneed) == len(need), "召回率报告含逐类分解与消融反证",
         "命中 %d/%d：%s" % (len(hitneed), len(need), hitneed))
+
+    print("=" * 74)
+    print("跨平台：被校验和覆盖的文本文件必须纯 LF（不得含 CR）")
+    print("=" * 74)
+    # ★ 2026-12-08 加（#2335 的注入 I11「把 lexicon.yaml 改成 CRLF」MISSED 才发现的）：
+    #   原 verify 完全不看换行，于是本机把 yaml 改成 CRLF 依然全绿，而买家在 Linux
+    #   clone 后 sha256sum -c 必报 FAILED（#2584 5 条、#2333 4 条都踩过）。
+    #   csv.writer 默认 lineterminator='\r\n' 也会造成同样的结果，open(newline='')
+    #   只是不让 open 再翻译一次，拦不住它。这条是本机唯一能提前发现的入口。
+    TEXT_EXT = {".py", ".md", ".json", ".jsonl", ".yaml", ".yml", ".csv",
+                ".txt", ".ini", ".cfg", ".toml", ".html", ".js", ".css", ".sh"}
+    # ★ 排除清单必须与打包用同一份（tools/packlib.py）。自己再写一份前缀表会漂移：
+    #   第一版我漏了 "_recv"，于是本地一个 _recv8902.py（CRLF 临时件）把这条判据判红 ——
+    #   判据没错，是我的排除清单和打包清单不一致。单一来源原则。
+    sys.path.insert(0, os.path.join(HERE, "tools"))
+    import packlib as _P
+    _skip_dir = tuple(_P.SKIP_DIRS) + ("dist", "report")
+    _skip_pref = tuple(_P.SKIP_PREFIX)
+    cr = []
+    for dp, dns, fns in os.walk(HERE):
+        dns[:] = [d for d in dns if d not in _skip_dir and not d.startswith(_skip_pref)]
+        for f in fns:
+            if os.path.splitext(f)[1].lower() not in TEXT_EXT:
+                continue
+            fp = os.path.join(dp, f)
+            if b"\r\n" in open(fp, "rb").read():
+                cr.append(os.path.relpath(fp, HERE).replace(os.sep, "/"))
+    rec(not cr, "被校验和覆盖的文本文件全部纯 LF",
+        "含 CR 的文件：%s" % (sorted(cr)[:6] if cr else "无"))
 
     print("=" * 74)
     print("PII：检测器自测 + 全树扫描")
